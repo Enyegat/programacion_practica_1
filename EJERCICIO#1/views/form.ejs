@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Escribir animal</title>
+
+  <!-- diseño para que se vea ordenado -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* hace que el contenedor no sea tan ancho */
+    .contenedor {
+      max-width: 400px;
+    }
+  </style>
+
+  <script>
+    // Esta función revisa que la persona solo escriba letras
+    function validarFormulario() {
+      const texto = document.getElementById("animal").value.trim();
+
+      // Solo deja letras y espacios
+      const regla = /^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/;
+
+      // Si no cumple la regla, avisa y no deja enviar
+      if (!regla.test(texto)) {
+        alert("Solo puedes escribir letras. No números ni símbolos.");
+        return false;
+      }
+
+      return true; // Permite enviar
+    }
+  </script>
+
+</head>
+<body class="bg-light">
+
+  <!-- contenedor donde va todo -->
+  <div class="container mt-5 contenedor">
+
+    <!-- Título que dice qué hacer -->
+    <h2>Escribe tu animal favorito</h2>
+
+    <!--
+      Este formulario manda el animal al servidor.
+      El servidor lo guarda y va a la otra vista.
+    -->
+    <form action="/form" method="POST" onsubmit="return validarFormulario()">
+
+      <!-- Lugar donde el usuario escribe el animal -->
+      <input 
+        id="animal"
+        type="text"
+        name="animal"
+        class="form-control my-3"
+        placeholder="Ej: loro u otro"
+        required
+      >
+
+      <!-- Botón para enviar -->
+      <button class="btn btn-primary">Guardar</button>
+    </form>
+
+  </div>
+
+</body>
+</html>
